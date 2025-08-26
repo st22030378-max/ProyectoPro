@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+    <title>Magical Mexico</title>
+    <link href="./pages/index.css" rel="stylesheet" />
+  </head>
+
+  <body class="site">
+    <div class="site__wrapper">
+      <header class="banner site__section">
+        <img
+          alt="Magical Mexico Logo"
+          class="banner__logo"
+          src="./images/logo-mexico.jpeg"
+        />
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+
+        <!-- TRAVELER PROFILE -->
+        <section class="traveler-profile site__section">
+          <!-- Profile picture -->
+          <img
+            class="traveler-profile__image"
+            src="./images/perfil.jpg"
+            alt="Avatar"
+          />
+          <div class="traveler-profile__details">
+            <!-- Person's name -->
+            <h1 class="traveler-profile__name">Carolina Tenorio Villarreal</h1>
+            <!-- Button to edit the profile -->
+            <button
+              id="button-edit"
+              aria-label="Edit traveler profile"
+              class="traveler-profile__edit-btn"
+              type="button"
+            ></button>
+            <!-- Short description or bio -->
+            <p class="traveler-profile__bio">PhD in Information Technology</p>
+          </div>
+          <!-- Button to add a new place -->
+          <button
+            aria-label="Add new place"
+            class="traveler-profile__add-place-btn"
+            type="button"
+          ></button>
+        </section>
+
+        <!-- PLACES GALLERY -->
+        <section class="places-gallery site__section">
+          <!-- This is where the list of places will appear -->
+          <ul class="places-gallery__list"></ul>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="footer site__section">
+        <!-- Copyright text -->
+        <p class="footer__text">© Magical Mexico</p>
+      </footer>
+
+      <!-- POPUP: ADD NEW PLACE -->
+      <div class="modal" id="modal-add-place">
+        <div class="modal__content">
+          <!-- Button to close the popup -->
+          <button
+            aria-label="Close modal"
+            class="modal__close"
+            type="button"
+          ></button>
+          <!-- Popup title -->
+          <h3 class="modal__title">Add New Place</h3>
+          <!-- Form to enter the new place information -->
+          <form class="modal__form" id="form-new-place" novalidate>
+            <label class="modal__field">
+              <!-- Field for the place title -->
+              <input
+                id="place-title"
+                class="modal__input modal__input_type_title"
+                name="place-name"
+                placeholder="Title"
+                minlength="2"
+                maxlength="30"
+                required
+                type="text"
+              />
+              <!-- Error message will show here if input is invalid -->
+              <span class="modal__error" id="place-title-error"></span>
+            </label>
+            <label class="modal__field">
+              <!-- Field for the image link -->
+              <input
+                id="place-image-url"
+                class="modal__input modal__input_type_image-url"
+                name="link"
+                placeholder="Image URL"
+                required
+                type="url"
+              />
+              <span class="modal__error" id="place-image-url-error"></span>
+            </label>
+            <!-- Button to create the new place -->
+            <button class="modal__button" type="submit">Create</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- POPUP: EDIT PROFILE -->
+      <div class="modal" id="modal-edit-profile">
+        <div class="modal__content">
+          <!-- Button to close the popup -->
+          <button
+            class="modal__close"
+            type="button"
+            aria-label="Close modal"
+          ></button>
+          <h3 class="modal__title">Edit Profile</h3>
+          <!-- Form to edit name and bio -->
+          <form class="modal__form" id="form-edit-profile" novalidate>
+            <label class="modal__field">
+              <!-- Field for the name -->
+              <input
+                id="edit-name"
+                class="modal__input"
+                name="name"
+                placeholder="Your Name"
+                minlength="2"
+                maxlength="40"
+                required
+                type="text"
+              />
+            </label>
+            <label class="modal__field">
+              <!-- Field for the bio -->
+              <input
+                id="edit-bio"
+                class="modal__input"
+                name="bio"
+                placeholder="Your Bio"
+                minlength="2"
+                maxlength="200"
+                required
+                type="text"
+              />
+            </label>
+            <!-- Button to save the changes -->
+            <button class="modal__button" type="submit">Save</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- POPUP: IMAGE VIEW -->
+      <div class="modal" id="modal-image-view">
+        <div class="modal__content modal__content_content_image">
+          <!-- Button to close the popup -->
+          <button
+            aria-label="Close modal"
+            class="modal__close"
+            type="button"
+          ></button>
+          <!-- Large version of the image will appear here -->
+          <img alt="" class="modal__image" src="#" />
+          <!-- Caption or description of the image -->
+          <p class="modal__caption"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE FOR A PLACE CARD -->
+    <template id="template-place-card">
+      <li class="place-card">
+        <!-- Place image -->
+        <img class="place-card__image" src="#" alt="" />
+        <!-- Button to remove the place -->
+        <button
+          aria-label="Remove place"
+          class="place-card__delete-button"
+          type="button"
+        ></button>
+        <div class="place-card__description">
+          <!-- Place title -->
+          <h2 class="place-card__title"></h2>
+          <!-- Button to like the place -->
+          <button
+            aria-label="Like place"
+            class="place-card__like-button"
+            type="button"
+          ></button>
+        </div>
+      </li>
+    </template>
+  </body>
+
+  <!-- Connects the JavaScript file that makes the page interactive -->
+  <script src="./scripts/script.js"></script>
+</html>
